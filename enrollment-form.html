@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>High School Enrollment Form</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #fff8e1;
+      color: #333;
+      padding: 30px;
+    }
+ 
+    h1 {
+      text-align: center;
+      color: #f9a825;
+    }
+ 
+    form {
+      max-width: 900px;
+      margin: auto;
+      background-color: #fffde7;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.1);
+    }
+ 
+    fieldset {
+      border: 2px solid #fdd835;
+      border-radius: 10px;
+      margin-bottom: 20px;
+      padding: 20px;
+    }
+ 
+    legend {
+      padding: 0 10px;
+      font-weight: bold;
+      color: #f57f17;
+    }
+ 
+    label {
+      display: block;
+      margin-top: 10px;
+      font-weight: 500;
+    }
+ 
+    input[type="text"],
+    input[type="email"],
+    input[type="date"],
+    select,
+    input[type="file"] {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+ 
+    .button-group {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 30px;
+    }
+ 
+    button {
+      padding: 12px 25px;
+      font-size: 16px;
+      font-weight: bold;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+ 
+    .submit-btn {
+      background-color: #fbc02d;
+      color: #333;
+    }
+ 
+    .submit-btn:hover {
+      background-color: #f9a825;
+    }
+ 
+    .back-btn {
+      background-color: #ffe082;
+      color: #555;
+    }
+ 
+    .back-btn:hover {
+      background-color: #ffeb3b;
+    }
+ 
+    @media (max-width: 600px) {
+      .button-group {
+        flex-direction: column;
+        gap: 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <h1>High School Enrollment Form</h1>
+  <form>
+    <fieldset>
+      <legend>Learner's Personal Information</legend>
+      <label>Full Name</label>
+      <input type="text" required />
+      <label>Date of Birth</label>
+      <input type="date" required />
+      <label>Sex</label>
+      <select required>
+        <option value="">--Select--</option>
+        <option>Male</option>
+        <option>Female</option>
+      </select>
+      <label>Grade Level to Enroll</label>
+      <select required>
+        <option>Grade 7</option>
+        <option>Grade 8</option>
+        <option>Grade 9</option>
+        <option>Grade 10</option>
+      </select>
+      <label>Last School Attended</label>
+      <input type="text" required />
+    </fieldset>
+ 
+    <fieldset>
+      <legend>Parent / Guardian Information</legend>
+      <label>Parent / Guardian Name</label>
+      <input type="text" required />
+      <label>Contact Number</label>
+      <input type="text" required />
+      <label>Email</label>
+      <input type="email" />
+      <label>Relationship to Learner</label>
+      <input type="text" />
+    </fieldset>
+ 
+    <fieldset>
+      <legend>Enrollment Preference</legend>
+      <label>Preferred Learning Modality</label>
+      <select>
+        <option>Face-to-Face</option>
+        <option>Blended Learning</option>
+        <option>Modular (Printed)</option>
+        <option>Modular (Digital)</option>
+        <option>Online Learning</option>
+      </select>
+      <label>Returning Learner (Balik-Aral)</label>
+      <select>
+        <option>No</option>
+        <option>Yes</option>
+      </select>
+      <label>If Yes, last grade completed</label>
+      <input type="text" />
+    </fieldset>
+ 
+    <fieldset>
+      <legend>Upload Requirements</legend>
+      <label>Upload SF10 (Report Card)</label>
+      <input type="file" accept=".pdf,.jpg,.png" />
+      <label>Upload PSA Birth Certificate</label>
+      <input type="file" accept=".pdf,.jpg,.png" />
+      <label>Upload 1x1 ID Photo</label>
+      <input type="file" accept=".jpg,.png" />
+    </fieldset>
+ 
+    <div class="button-group">
+      <button type="button" class="back-btn" onclick="window.history.back()">Return</button>
+      <button type="submit" class="submit-btn">Submit Enrollment</button>
+    </div>
+  </form>
+</body>
+</html>

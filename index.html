@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Aliaga National High School - Enrollment</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }
+ 
+    body {
+      background-image: url('Enrollment is now on going.png');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      color: #fff;
+    }
+ 
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding: 20px;
+      position: relative;
+    }
+ 
+    .buttons {
+      display: flex;
+      gap: 10px;
+    }
+ 
+    .buttons a {
+      padding: 6px 14px;
+      border-radius: 20px;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 13px;
+      transition: 0.3s;
+      cursor: pointer;
+    }
+ 
+    .login {
+      background-color: #857f33;
+      color: white;
+    }
+ 
+    .signin {
+      background-color: #f7dc6f;
+      color: #000;
+    }
+ 
+    .logo-container {
+      position: relative;
+    }
+ 
+    .logo {
+      width: 90px;
+      border-radius: 50%;
+    }
+ 
+    .hero {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      padding: 40px 20px;
+    }
+ 
+    .content {
+      text-align: center;
+      max-width: 800px;
+    }
+ 
+    .content h3 {
+      font-size: 1.8rem;
+      color: #ffffff;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+ 
+    .content h1 {
+      font-size: 3rem;
+      color: #f9d71c;
+      font-weight: bold;
+      line-height: 1.3;
+    }
+ 
+    .content p {
+      font-size: 1.3rem;
+      margin-top: 10px;
+      margin-bottom: 15px;
+    }
+ 
+    .highlight {
+      background-color: #ffc107;
+      color: #333;
+      padding: 10px 20px;
+      border-radius: 10px;
+      font-weight: bold;
+      display: inline-block;
+      font-size: 1.1rem;
+    }
+ 
+    .form-popup {
+      display: none;
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background-color: #222;
+      padding: 20px;
+      border-radius: 10px;
+      z-index: 1000;
+      width: 90%;
+      max-width: 350px;
+    }
+ 
+    .form-popup input {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border-radius: 6px;
+      border: none;
+    }
+ 
+    .form-popup button {
+      width: 100%;
+      padding: 10px;
+      background-color: #ffc107;
+      border: none;
+      border-radius: 6px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+ 
+    .close-btn {
+      background-color: red;
+      color: white;
+      margin-top: 10px;
+    }
+ 
+    @media (max-width: 768px) {
+      header {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+ 
+      .buttons {
+        justify-content: center;
+        margin-top: 10px;
+      }
+ 
+      .logo {
+        width: 70px;
+      }
+ 
+      .content h1 {
+        font-size: 2.2rem;
+      }
+ 
+      .content h3 {
+        font-size: 1.3rem;
+      }
+ 
+      .highlight {
+        font-size: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="buttons">
+      <a class="login" onclick="openForm('loginForm')">Log In</a>
+      <a class="signin" onclick="openForm('signinForm')">Sign In</a>
+    </div>
+    <div class="logo-container">
+      <img src="logo.jpg" alt="Aliaga NHS Logo" class="logo" />
+    </div>
+  </header>
+ 
+  <section class="hero">
+    <div class="content">
+      <h3>Your Journey Starts Here!</h3>
+      <h1>ENROLLMENT<br />IS NOW ON GOING</h1>
+      <p>SY 2026-2027</p>
+      <span class="highlight">OPEN TO ASPIRING STUDENTS AND NEWCOMERS!</span>
+    </div>
+  </section>
+ 
+  <!-- Log In Form -->
+  <div class="form-popup" id="loginForm">
+    <h2>Log In</h2>
+    <input type="email" id="loginEmail" placeholder="Email" />
+    <input type="password" id="loginPassword" placeholder="Password" />
+    <button onclick="login()">Log In</button>
+    <button class="close-btn" onclick="closeForm('loginForm')">Close</button>
+  </div>
+ 
+  <!-- Sign In Form -->
+  <div class="form-popup" id="signinForm">
+    <h2>Sign In</h2>
+    <input type="text" id="signinName" placeholder="Full Name" />
+    <input type="email" id="signinEmail" placeholder="Email" />
+    <input type="password" id="signinPassword" placeholder="Password" />
+    <button onclick="signin()">Sign In</button>
+    <button class="close-btn" onclick="closeForm('signinForm')">Close</button>
+  </div>
+ 
+  <script>
+    function openForm(id) {
+      document.getElementById(id).style.display = "block";
+    }
+ 
+    function closeForm(id) {
+      document.getElementById(id).style.display = "none";
+    }
+ 
+    function login() {
+      const email = document.getElementById("loginEmail").value;
+      const password = document.getElementById("loginPassword").value;
+ 
+      // Simple check for one example user
+      if (email === "vinze@email.com" && password === "1234") {
+        localStorage.setItem("userName", "Vinze Pascual");
+        window.location.href = "dashboard.html";
+      } else {
+        alert("Incorrect email or password.");
+      }
+    }
+ 
+    function signin() {
+      const name = document.getElementById("signinName").value;
+      const email = document.getElementById("signinEmail").value;
+      const password = document.getElementById("signinPassword").value;
+ 
+      if (name && email && password) {
+        localStorage.setItem("userName", name);
+        window.location.href = "dashboard.html";
+      } else {
+        alert("Please fill out all fields.");
+      }
+    }
+  </script>
+</body>
+</html>
