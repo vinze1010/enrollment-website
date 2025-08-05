@@ -225,10 +225,16 @@
       const email = document.getElementById("loginEmail").value;
       const password = document.getElementById("loginPassword").value;
  
-      // Simple check for one example user
       if (email === "vinze@email.com" && password === "1234") {
         localStorage.setItem("userName", "Vinze Pascual");
-        window.location.href = "dashboard.html";
+        localStorage.setItem("userEmail", email);
+ 
+        const profileData = localStorage.getItem("userProfile");
+        if (!profileData) {
+          window.location.href = "profile-setup.html";
+        } else {
+          window.location.href = "dashboard.html";
+        }
       } else {
         alert("Incorrect email or password.");
       }
@@ -241,7 +247,8 @@
  
       if (name && email && password) {
         localStorage.setItem("userName", name);
-        window.location.href = "dashboard.html";
+        localStorage.setItem("userEmail", email);
+        window.location.href = "profile-setup.html";
       } else {
         alert("Please fill out all fields.");
       }

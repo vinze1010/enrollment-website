@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Complete Your Profile</title>
+  <style>
+    body {
+      background: #f5f7fa;
+      font-family: 'Segoe UI', sans-serif;
+      padding: 20px;
+    }
+
+    .form-container {
+      max-width: 500px;
+      margin: auto;
+      background: #fff8dc;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    input, button {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+
+    button {
+      background-color: #fdd835;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #fbc02d;
+    }
+  </style>
+</head>
+<body>
+  <div class="form-container">
+    <h2>Complete Your Profile</h2>
+    <input type="text" id="grade" placeholder="Grade Level (e.g. Grade 9 - ICT)">
+    <input type="text" id="lrn" placeholder="LRN">
+    <input type="text" id="contact" placeholder="Contact Number">
+    <button onclick="saveProfile()">Save and Go to Dashboard</button>
+  </div>
+
+  <script>
+    function saveProfile() {
+      const grade = document.getElementById("grade").value;
+      const lrn = document.getElementById("lrn").value;
+      const contact = document.getElementById("contact").value;
+
+      if (!grade || !lrn || !contact) {
+        alert("Please fill in all fields.");
+        return;
+      }
+
+      const profile = {
+        grade: grade,
+        lrn: lrn,
+        contact: contact
+      };
+
+      localStorage.setItem("userProfile", JSON.stringify(profile));
+      window.location.href = "dashboard.html";
+    }
+  </script>
+</body>
+</html>
